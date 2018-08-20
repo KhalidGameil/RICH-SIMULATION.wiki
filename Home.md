@@ -51,7 +51,7 @@ This can be done per beam event, which is a description of a fixed particle with
 An example of determining the probability of separation can be performed for a beam of 5GeV pions as compared to a beam of 5GeV kaons perpendicular to the mPMT. This can be calculated by generating a histogram of the difference of log-likelihood of the pion events for the pion photoelectron means and kaon photoelectron means. The same can be done for the kaon events and a second histogram can be generated, the histograms are shown below. 
 
 <img src="https://latex.codecogs.com/gif.latex?-2ln(\frac{L_{\pi}}{L_{K}})=-2ln(L(\mu_{\pi}))+2ln(L(\mu_{K}))"/>
-![](./docImages/SepVal.png)
+![](https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/SepVal.png)
 
 ## Important notes
 
