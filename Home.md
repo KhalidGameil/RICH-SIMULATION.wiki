@@ -1,5 +1,7 @@
 # Ring Imaging Cherenkov Detector Simulation code breakdown
 
+<a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?E=mc^2" title="E=mc^2" /></a>
+
 This code is meant to simulate the processes involved in the detection of light emitted by aerogel by a multi-anode **PMT**. The code works by:
 
  - Simulating a beam of particles (momentum, position, and the angle of the beam can be adjusted) 
