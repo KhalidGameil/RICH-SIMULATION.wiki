@@ -40,12 +40,10 @@ Steps of Simulation (for single particle):
 
 The likelihood is constructed with the hypothesis that a pixel of the mPMT can either have a probability of a photon detection or a probability that the photon is not detected, per pixel.  
 <img src="https://latex.codecogs.com/gif.latex?P_{Detected}(\mu_i)=ln(1-e^{-\mu_i})~~~N_{Detected}\geq1"/>
-<img src="https://latex.codecogs.com/gif.latex?P_{Not\ Detected}(\mu_i)=ln(e^{-\mu_i})~~~N_{Detected}<1"/>
+<img src="https://latex.codecogs.com/gif.latex?P_{Not~Detected}(\mu_i)=ln(e^{-\mu_i})~~~N_{Detected}<1"/>
 The equation above describes these probabilities where $\mu_i$ is the mean photoelectrons of that pixel (i) for a given particle. The log likelihood is then a sum of multiple detection probabilities for a particle, as shown in the equation below.
 
-$$
-ln(L(\mu_{particle})) = -2 \sum_{i=0}^{pixels} ln(P(\mu_i,N_{Detected~or~Not}))
-$$
+<img src="https://latex.codecogs.com/gif.latex?ln(L(\mu_{particle}))=-2\sum_{i=0}^{pixels} ln(P(\mu_i,N_{Detected~or~Not}))"/>
 
 This can be done per beam event, which is a description of a fixed particle with known momentum and position. This becomes a powerful tool in estimating beam parameters (such as momentum and position) as well as determining the probability of separation of the detector.
 
