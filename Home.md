@@ -39,7 +39,7 @@ Steps of Simulation (for single particle):
 ### Likelihood and Separation value
 
 The likelihood is constructed with the hypothesis that a pixel of the mPMT can either have a probability of a photon detection or a probability that the photon is not detected, per pixel.  
-<a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?P_{Detected} (\mu_i) = ln(1-e^{-\mu_i}) \qquad N_{Detected} \geq 1"/></a>
+<img src="https://latex.codecogs.com/gif.latex? P_{Detected} (\mu_i) = ln(1-e^{-\mu_i}) \qquad N_{Detected} \geq 1"/>
 $$
 P_{Not\ Detected} (\mu_i) = ln(e^{-\mu_i}) \qquad N_{Detected} < 1
 $$
