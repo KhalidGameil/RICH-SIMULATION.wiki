@@ -1,7 +1,5 @@
 # Ring Imaging Cherenkov Detector Simulation code breakdown
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?E=mc^2" title="E=mc^2" /></a>
-
 This code is meant to simulate the processes involved in the detection of light emitted by aerogel by a multi-anode **PMT**. The code works by:
 
  - Simulating a beam of particles (momentum, position, and the angle of the beam can be adjusted) 
@@ -12,15 +10,15 @@ This code is meant to simulate the processes involved in the detection of light 
 	 * This means that even if no light is emitted (i.e the particle is not greater than the cherenkov threshold) it is still considered an event
  
  ## Classes List
- - **PositionClass**: Determines position of all objects in the code including the position of the beam and the detector components (aerogel and mPMT)
+ - **PositionClass**: Determines the position of all objects in the code including the position of the beam and the detector components (aerogel and mPMT)
  - **DirectionClass**: Determines the angle of all objects in the code 
  - **BeamClass**: Generates particles for each event, can set positions, angles, and momentum 
  - **AerogelClass**: This is where the particle creates the photons within each aerogel and where the event class is created.
  - **RandomEventClass**: The class that contains the number of photons produced from a single particle. The event contains:
-	 - Number of photons (poisson distributed)
+	 - Number of photons (Poisson distributed)
 	 - Cherenkov Angle <Vector>
 	 - Interaction positions  <Vector>: the point at which the photon is created
-	 - Theta (should be relabelled as Phi)  <Vector>: The random angle (uniform distributed in 0-2$\pi$)
+	 - Theta (should be relabelled as Phi)  <Vector>: The random angle (uniformly distributed in 0-2<a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\pi"/></a>)
 	 - Photon Energy <Vector>: uniformly distributed energy for each photon
  - **DetectedEventClass**: A class that represents when a photon is detected by a PMT has the same form as the RandomEventClass
  - **PMTClass**: Sets the size, position, and number of pixels of a mPMT. Also applies a crosstalk mask to the PMT to simulate cross talk and also reads the quatumEfficiency of the detector from the quantumEfficiency.csv file
