@@ -29,17 +29,17 @@ This code is meant to simulate the processes involved in the detection of light 
 
 ## Analysis and Use Case
 
-The purpose of the code is to use the simulated likelihood distribution of the different events to separate between <a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\pi"/></a> and <a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?K"/></a> events that will be truly measured. 
+The purpose of the code is to use the simulated likelihood distribution of the different events to separate between <img src="https://latex.codecogs.com/gif.latex?\pi"/> and <<img src="https://latex.codecogs.com/gif.latex?K"/> events that will be truly measured. 
 Steps of Simulation (for single particle):
  1.  The particle will generate photons at a certain cherenkov angle and a random interaction position (z position), phi angle, and energy. 
  2. These are then detected randomly (based off the quantum efficiency) by the PMT
  3. You will have a distribution of pixels that are either hit **OR** not hit 
- 4. Based off of this distribution of hits (and the known momentum, position, and angle) the likelihood of the $\pi$ or $K$ hypothesis is tested
+ 4. Based off of this distribution of hits (and the known momentum, position, and angle) the likelihood of the <img src="https://latex.codecogs.com/gif.latex?\pi"/> or <img src="https://latex.codecogs.com/gif.latex?K"/> hypothesis is tested
 
 ### Likelihood and Separation value
 
 The likelihood is constructed with the hypothesis that a pixel of the mPMT can either have a probability of a photon detection or a probability that the photon is not detected, per pixel.  
-<img src="https://latex.codecogs.com/gif.latex? P_{Detected} (\mu_i) = ln(1-e^{-\mu_i}) \qquad N_{Detected} \geq 1"/>
+<img src="https://latex.codecogs.com/gif.latex?P_{Detected}(\mu_i)=ln(1-e^{-\mu_i})\qquadN_{Detected}\geq1"/>
 $$
 P_{Not\ Detected} (\mu_i) = ln(e^{-\mu_i}) \qquad N_{Detected} < 1
 $$
