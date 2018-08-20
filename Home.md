@@ -55,7 +55,7 @@ An example of determining the probability of separation can be performed for a b
 <center>
 <img src="https://latex.codecogs.com/gif.latex?-2ln(\frac{L_{\pi}}{L_{K}})=-2ln(L(\mu_{\pi}))+2ln(L(\mu_{K}))"/>
 </center>
-![](./images_Saved/SepVal.png)
+![](./docImages/SepVal.png)
 
 ## Important notes
 
