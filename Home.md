@@ -18,7 +18,7 @@ This code is meant to simulate the processes involved in the detection of light 
 	 - Number of photons (Poisson distributed)
 	 - Cherenkov Angle <Vector>
 	 - Interaction positions  <Vector>: the point at which the photon is created
-	 - Theta (should be relabelled as Phi)  <Vector>: The random angle (uniformly distributed in 0-2<a href="https://www.codecogs.com/eqnedit.php?latex=E=mc^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\pi"/></a>)
+	 - Theta (should be relabelled as Phi)  <Vector>: The random angle (uniformly distributed in 0-2<img src="https://latex.codecogs.com/gif.latex?\pi"/>)
 	 - Photon Energy <Vector>: uniformly distributed energy for each photon
  - **DetectedEventClass**: A class that represents when a photon is detected by a PMT has the same form as the RandomEventClass
  - **PMTClass**: Sets the size, position, and number of pixels of a mPMT. Also applies a crosstalk mask to the PMT to simulate cross talk and also reads the quatumEfficiency of the detector from the quantumEfficiency.csv file
