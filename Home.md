@@ -4,7 +4,7 @@ This code is meant to simulate the processes involved in the detection of light 
 
  - Simulating a beam of particles (momentum, position, and the angle of the beam can be adjusted) 
  - A detector is also simulated which consists of:
-	 1. A multianode PMT or a set of a multianode PMT
+	 1. A multianode PMT or a set of a multi-anode PMT
 	 2. Two pieces of aerogel used to create the Cherenkov light
  - An event is considered to be when a single particle impinges the detector 
 	 * This means that even if no light is emitted (i.e the particle is not greater than the Cherenkov threshold) it is still considered an event
@@ -58,10 +58,47 @@ From these generated histograms the separation factor, which is defined as the o
 
 <p align="center"><img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/separationMomentum.png" width="50%"></p>
 
-## Important notes
+## Mean Number of Photon Interpolator
+To speed up the analysis it was proposed that the mean number of photons be simulated for a wide range of scenarios and then act as a look-up table. This is the purpose of the "MeanGeneratorCode". The logic of the code is very simple:
+1. Simulate multiple events for a given <img src="https://latex.codecogs.com/svg.latex?(\beta,x,y,\theta,\phi)"/>
+2. Generate a pixel map of the mean number of photons generated
+<p align="center"><img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/full-13.png" width="50%"></p>
+3. Save the <img src="https://latex.codecogs.com/svg.latex?(\beta,x,y,\theta,\phi)"/> and the mean # of photons for each pixel (256 pixels)
+4. Repeat for all other iterations of <img src="https://latex.codecogs.com/svg.latex?(\beta,x,y,\theta,\phi)"/>
 
- - List item
+### The ranges used for the interpolation
+* x = 0.097 to 0.1030625m (5 steps)
+* y = 0.097 to 0.1030625m (5 steps)
+* <img src="https://latex.codecogs.com/svg.latex?\theta"/> = 0.00 to 0.40 (30)
+* <img src="https://latex.codecogs.com/svg.latex?\phi"/> = 0.00 to <img src="https://latex.codecogs.com/svg.latex?\pi/4"/> (30)
+* <img src="https://latex.codecogs.com/svg.latex?\beta"/> = 0.988 to 0.999 (20) and 0.999 to 1.0 (15) 
+   * These two ranges were chosen because at higher beta values were found to vary highly between in mean number of photons
+Below shows the mean number of photons as a function of <img src="https://latex.codecogs.com/svg.latex?\beta"/>:
+<p align="center"><img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/MeanInterpolationDataBank_database_2018Jan26.png" width="50%"></p>
 
-## Good Slide Shows
-- w Parameter explanation and likelihood: Nuprisim_4new.pdf
-- 
+After this was done the file was created and placed in the directory: `/neut/datasrv2a/kgameil/MeanInterpolationDataBank_database_2018Jan26.txt`
+
+## W parameter: 
+The w parameter was added to do two things:
+1. The generated means don’t accurately reflect the number of photons that there will be in the edges
+of the detector
+2. The interpolation process does not account for correlations between x,y, and theta
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?w=\mu-\mu_0"/></p>
+Where <img src="https://latex.codecogs.com/svg.latex?\mu"/> is the true mean and <img src="https://latex.codecogs.com/svg.latex?\mu_0"/> is the interpolated mean.
+
+This has a direct effect on the log likelihood for a single particle. 
+<p align="center"><img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/equations.png" width="70%"></p>
+
+If it is assumed that the minimum likelihood is at 0 then their are two possible equations for w:
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?w_{Hit}=\frac{\sigma_w^2e^{-\mu-w}}{e^{-\mu-w}-1}"/></p>
+<p align="center"><img src="https://latex.codecogs.com/svg.latex?w_{No~Hit}=\sigma_w^2"/></p>
+
+###Testing the W parameter:
+The effectiveness of the w parameter was tested by using a minimization of the variables <img src="https://latex.codecogs.com/svg.latex?(\beta,x,y,\theta,\phi)"/> values for a given configuration. By viewing the distribution of the fitted values compared to the known true value (implemented in the code) the determination of the w parameter's effectiveness can be proven. 
+
+|   | W Parameter OFF  | W Parameter ON  |
+|---|---|---|
+| Linear Interpolate Mean number of Photons (default) | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterOFF_LINEAR_INTERPOLATION_10000_Events.png" width="100%">  | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterON_LINEAR_INTERPOLATION_10000_Events.png" width="100%">  |
+| Spline Interpolate Mean number of Photons  | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterOFF_SPLINE_INTERPOLATION_10000_Events.png" width="100%">  | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterON_SPLINE_INTERPOLATION_10000_Events.png" width="100%">  |
+
+The above shows a sample the test of the w parameter. Two things are being tested in the above plots: the w parameter and the interpolation method of the mean number of photons (linear vs spline). It can be seen that the combination of the linear interpolation results in the most gaussian solution without any false minimas or residual effects from the interpolation. 
