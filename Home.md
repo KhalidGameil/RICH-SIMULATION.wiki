@@ -101,4 +101,11 @@ The effectiveness of the w parameter was tested by using a minimization of the v
 | Linear Interpolate Mean number of Photons (default) | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterOFF_LINEAR_INTERPOLATION_10000_Events.png" width="100%">  | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterON_LINEAR_INTERPOLATION_10000_Events.png" width="100%">  |
 | Spline Interpolate Mean number of Photons  | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterOFF_SPLINE_INTERPOLATION_10000_Events.png" width="100%">  | <img align="middle" src="https://github.com/KhalidGameil/RICH-SIMULATION/blob/master/docImages/PionwParameterON_SPLINE_INTERPOLATION_10000_Events.png" width="100%">  |
 
-The above shows a sample the test of the w parameter. Two things are being tested in the above plots: the w parameter and the interpolation method of the mean number of photons (linear vs spline). It can be seen that the combination of the linear interpolation results in the most gaussian solution without any false minimas or residual effects from the interpolation. 
+The above shows a sample the test of the w parameter. Two things are being tested in the above plots: the w parameter and the interpolation method of the mean number of photons (linear vs spline). It can be seen that the combination of the linear interpolation results in the most Gaussian solution without any false minimas or residual effects from the interpolation. 
+
+## Main Files in analysis_wparameter folder
+1. main_betaScan.txt: the main file to produce SCAN graphs of the beta minimization from Minuit
+2. main_betaSweep.txt: produces loglikelihood histogram for different beta values 
+3. main_meanVsbeta.txt: produces beta value vs mean Number of photon list
+4. main_parameter_histogram_sweep.txt: produces files of fitted histogram parameters as well as whether minuit returned any errors or warnings
+
